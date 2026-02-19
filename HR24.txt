@@ -1,0 +1,264 @@
+﻿Chapter 24
+
+SMRK Probe & Verifier
+Verifiable Computational Experiments in Quansistor Fields
+
+Honza Rožek
+
+Abstract
+This document defines the SMRK Probe and the SMRK Verifier as
+the formal mechanisms by which computation within Quansistor execu-
+tion fields becomes experimentally meaningful and externally verifiable.
+Rather than treating execution as an opaque process, the SMRK frame-
+work elevates probing and verification to first-class semantic operations
+governed by strict determinism and replayability.
+The SMRK Probe is specified as a structured computational experiment
+executed over a deployed Quansistor field. A probe does not modify
+deployment semantics, nor does it assert correctness by itself. Instead,
+it induces a constrained execution trajectory whose properties may be
+observed, recorded, and compared across independently instantiated
+fields within the SMRK Network.
+The SMRK Verifier is defined as an external, non-privileged process that
+evaluates claims arising from probe execution. Verification is grounded in
+the ability to replay deployment semantics, re-evaluate probe definitions,
+and assess resulting observations without reliance on trust, authority,
+or hidden execution context. Verifier operations are independent of the
+original execution environment and do not require access to live runtime
+state.
+This document establishes the normative relationship between probing,
+verification, and deployment. It specifies the admissible structure of
+probes, the scope of verifier responsibility, and the conditions under
+which probe-derived claims may be considered valid. By separating
+execution from interpretation, the SMRK Probe and Verifier frame-
+work enables rigorous, network-scale computational analysis without
+introducing coordination or centralized control.
+
+Within the Quansistor Field Computing (QFC) stack, the SMRK Probe and Verifier complete
+the transition from deterministic instantiation to verifiable knowledge. They provide the means
+by which computation can be repeated, compared, and audited as a scientific act rather than as
+an operational artifact.
+
+Scope and Non-Goals
+This chapter defines the scope of the SMRK Probe and SMRK Verifier framework and explicitly
+enumerates its non-goals. The purpose of this definition is to establish clear semantic boundaries
+between computation, experimentation, and interpretation within the Quansistor Field Computing
+(QFC) stack.
+
+530
+
+
+
+The scope of the SMRK Probe is limited to the execution of structured computational experiments
+over deployed Quansistor fields. A probe operates entirely within the execution semantics fixed
+at deployment time and does not alter operator structure, validity constraints, or admissible
+state space. The probe is an observational act, not a transformational one.
+The scope of the SMRK Verifier is limited to the evaluation of claims arising from probe execution.
+Verification consists of replaying deployment semantics, re- evaluating probe definitions, and
+assessing observed outcomes against formally defined validity criteria. The verifier does not
+execute computation on behalf of the probe, nor does it participate in runtime execution.
+The SMRK framework does not define probes as proofs. Probe execution may produce evidence,
+observations, or invariants, but it does not, by itself, establish mathematical truth, cryptographic
+security, or system correctness. Any interpretation of probe results as definitive proof lies outside
+the scope of this framework.
+The framework explicitly excludes probabilistic validation, heuristic confidence measures, and
+reputation-based trust. Correctness is not inferred from frequency of agreement, majority
+behavior, or historical reliability. Only deterministically replayable semantics and externally
+verifiable observations are admissible.
+The SMRK Probe and Verifier do not define execution scheduling, resource allocation, or
+performance optimization. They do not attempt to maximize throughput, minimize latency, or
+coordinate probe execution across nodes. Such concerns are orthogonal to the semantic objectives
+of probing and verification.
+The framework also does not address confidentiality, privacy, or access control of probe execution
+or results. Visibility and data protection are assumed to be handled by external protocols or
+application-specific mechanisms. The SMRK framework is concerned solely with the correctness
+and verifiability of claims, not with their disclosure.
+In summary, the SMRK Probe and Verifier framework is intentionally narrow in scope. It exists
+to formalize how computational experiments are defined, executed, and externally evaluated
+within QFC. Any extension beyond this role must preserve the distinction between observation
+and interpretation or fall outside the scope of the SMRK framework by definition.
+
+Definition of a Probe
+
+This chapter provides a formal definition of an SMRK Probe and distinguishes it from related but
+semantically different concepts such as algorithms, tests, benchmarks, or monitoring procedures.
+The purpose of this definition is to fix the meaning of a probe as a first-class semantic object
+within the Quansistor Field Computing (QFC) framework.
+An SMRK Probe is defined as a structured specification of an observational computation executed
+over a deployed Quansistor field. A probe does not introduce new operator semantics, nor does
+it modify the structural interpretation of the field. It operates strictly within the operator set,
+validity constraints, and state transition rules established at deployment time.
+A probe is declarative rather than procedural. It specifies what aspects of execution are to be
+observed or characterized, not how execution is to be optimized, scheduled, or controlled. The
+execution path induced by a probe is fully determined by the deployed field semantics and the
+probe definition, without external intervention or adaptive behavior.
+An SMRK Probe is not an algorithm. While algorithmic components may be used within a
+probe definition, the probe itself does not claim to compute a result in the algorithmic sense.
+Instead, it induces an execution trajectory whose properties may be inspected, recorded, and
+compared. The probe is therefore an experimental instrument, not a computational solution.
+
+531
+
+
+
+A probe is also not a test or benchmark. Tests and benchmarks presuppose expected outcomes or
+performance criteria. SMRK Probes make no such assumptions. They do not encode pass or fail
+conditions, nor do they assert optimality or efficiency. Any criteria applied to probe outcomes
+are external to the probe itself and belong to the domain of verification and interpretation.
+Each probe definition is immutable and self-contained. Once defined, a probe cannot be altered
+without constituting a new probe identity. This immutability ensures that probe execution is
+replayable and that comparisons across nodes and time remain semantically meaningful. Probe
+identity is therefore independent of execution context or frequency of use.
+Finally, a probe is context-bound to a specific deployment semantics. A probe definition may
+be admissible only for nodes whose deployment records satisfy the assumptions encoded in the
+probe. Attempting to execute a probe on a node whose operator structure or validity constraints
+are incompatible with the probe definition is semantically invalid.
+In summary, an SMRK Probe is a declarative, immutable specification of an observational
+computation over a deployed Quansistor field. It is neither an algorithm nor a test, but a formal
+instrument for inducing and observing execution trajectories within a fixed semantic framework.
+
+Probe Execution Semantics
+This chapter specifies the execution semantics of an SMRK Probe. It defines how a probe is
+evaluated within a deployed Quansistor field and clarifies the boundary between probe definition,
+execution behavior, and observable outcomes. The intent is to ensure that probe execution is
+deterministic, reproducible, and externally verifiable.
+Probe execution is defined as a constrained evolution of a deployed Quansistor field under the
+action of its fixed operator semantics. When a probe is executed, it does not introduce new
+operators, modify existing adjoint relations, or alter validity constraints. Instead, it selects a
+specific mode of interaction with the field that induces an execution trajectory admissible under
+the deployment semantics.
+The execution of a probe begins from a well-defined initial execution state. This state is
+determined by the deployment record and any explicitly specified initial conditions admissible
+within the probe definition. No implicit state, environmental influence, or external timing
+information may affect the initial state of probe execution.
+Execution proceeds as a sequence of state transitions governed by the operators fixed at deploy-
+ment time. Each transition must satisfy the validity constraints of the Quansistor field. If a
+transition violates these constraints, probe execution is considered invalid and must terminate
+without producing an interpretable outcome.
+Probe execution is deterministic by construction. Given the same deployment record, probe
+definition, and initial conditions, execution must induce an identical execution trajectory. Any
+divergence arising from non-deterministic sources such as concurrency, timing variability, or
+external input is prohibited within the SMRK framework.
+The outcome of probe execution is not defined as a single result value. Instead, it consists of a
+structured observation derived from the execution trajectory. Such observations may include
+invariants, spectral characteristics, trace summaries, or other formally specified properties. The
+probe itself does not interpret these observations or assign significance to them.
+Probe execution is finite by definition. Each probe specification must include explicit termination
+conditions that are independent of execution environment or runtime behavior. Infinite or
+open-ended execution is not admissible, as it would undermine replayability and verification.
+In summary, probe execution semantics define a disciplined interaction between a probe and a
+
+532
+
+
+
+deployed Quansistor field. Execution is constrained, deterministic, and observational in nature.
+By fixing these semantics, the SMRK framework ensures that probe outcomes are meaningful,
+replayable, and suitable for external verification without reliance on trust or implicit execution
+context.
+
+Verifier Model and External Replay
+This chapter defines the model of the SMRK Verifier and specifies the conditions under which
+probe execution and its derived claims may be externally replayed and evaluated. The verifier is
+not a privileged component of the execution pipeline, but an independent process whose authority
+arises solely from its ability to reproduce semantics defined elsewhere in the SMRK framework.
+An SMRK Verifier is defined as an external evaluator that operates without access to privileged
+runtime state, hidden configuration, or trusted execution context. The verifier does not observe
+live execution. Instead, it reconstructs and re-evaluates probe execution by replaying deployment
+semantics and probe definitions using publicly available artifacts.
+Verification begins with the deployment record of the target node as committed to the SMRK
+Registry. This record constitutes the authoritative description of the Quansistor field on which
+the probe was executed. Any verification procedure that cannot reference a concrete deployment
+record is considered semantically invalid.
+The verifier reconstructs the execution substrate by re-evaluating the canonical deployment
+pipeline defined by the SMRK Deployment Layer (QDL). This reconstruction yields a Quansistor
+field that is structurally equivalent to the original deployed field. Structural equivalence at this
+stage is a prerequisite for any subsequent verification of probe execution.
+Given a structurally equivalent field, the verifier evaluates the probe definition under identical
+initial conditions and execution semantics. Replay of probe execution must induce the same
+execution trajectory and yield observations equivalent to those reported by the original probe
+execution. Any divergence indicates either an invalid deployment, an invalid probe execution, or
+an invalid claim.
+The verifier does not assess the significance, correctness, or usefulness of observations. Its role is
+limited to establishing whether a reported observation is consistent with deterministic replay of
+deployment and probe semantics. Claims that exceed this scope, such as assertions of optimality,
+truth, or security, are explicitly excluded from verifier responsibility.
+Verification is non-interactive with respect to the original execution. The verifier does not query
+live nodes, request additional data, or rely on runtime introspection. All verification must be
+achievable using immutable artifacts and formally defined semantics. This constraint ensures
+that verification remains possible long after the original execution has occurred.
+In summary, the SMRK Verifier provides a mechanism for transforming probe execution from
+an observed event into a replayable statement about computation. By grounding verification in
+external replay rather than trust or authority, the SMRK framework ensures that claims derived
+from probe execution are falsifiable, auditable, and semantically well-defined.
+
+Validity, Claims, and Non-Claims
+This chapter defines the notion of validity within the SMRK Probe and Verifier framework and
+delineates the classes of claims that may or may not be asserted on the basis of probe execution
+and verification. The purpose of this delineation is to prevent category errors between observable
+computation, verifiable replay, and interpretive or normative conclusions.
+
+533
+
+
+
+Validity, in the SMRK framework, is a semantic property of replayability. A probe execution is
+considered valid if and only if its deployment semantics, probe definition, initial conditions, and
+observed outcomes admit deterministic external replay under the rules defined by the SMRK
+Deployment Layer (QDL) and the probe execution semantics. Validity does not depend on
+correctness of interpretation, usefulness of results, or agreement among observers.
+A valid claim within the SMRK framework is limited to statements of the following form:
+that a specific probe, executed on a specific deployed Quansistor field, produced a specific
+observation under replayable semantics. Such claims are falsifiable through independent replay
+and verification. Any claim that cannot be reduced to this form lies outside the scope of SMRK
+validity.
+The SMRK Verifier is authorized to assess only the validity of such claims. It may confirm
+or refute whether an observation follows from the declared deployment and probe semantics.
+The verifier does not evaluate the meaning, significance, or implications of the observation.
+Interpretation is explicitly excluded from the verification process.
+Non-claims are statements that exceed the admissible scope of validity. These include, but are
+not limited to, assertions of mathematical proof, cryptographic security, optimality, correctness
+of an external system, or predictive power. Agreement between probe results, repetition across
+nodes, or absence of detected anomalies does not elevate observations to proof or guarantee.
+The framework further excludes probabilistic confidence measures, statistical significance thresh-
+olds, and reputation-based inference from the definition of validity. While such measures may be
+applied externally for analytical purposes, they do not form part of the SMRK validity model
+and cannot be certified by the verifier.
+By clearly separating validity from interpretation, the SMRK framework preserves epistemic
+discipline. Observations remain grounded in verifiable computation, while higher-level conclusions
+remain the responsibility of external reasoning processes. This separation prevents the conflation
+of experimental evidence with assertions of truth or authority.
+In summary, the SMRK Probe and Verifier framework defines a narrow but rigorous notion of
+validity. It specifies what can be claimed, what can be verified, and what must remain outside the
+framework. By enforcing these boundaries, SMRK ensures that computational experimentation
+remains falsifiable, auditable, and free from implicit or unjustified claims.
+
+Conclusion — Verifiable Computation Without Authority
+This document has defined the SMRK Probe and SMRK Verifier as the formal mechanisms
+by which computation within Quansistor execution fields becomes observable, replayable, and
+externally verifiable. By separating execution, verification, and interpretation, the SMRK frame-
+work establishes a disciplined model of computational experimentation grounded in determinism
+rather than authority.
+The SMRK Probe formalizes observation as a first-class semantic act. It induces constrained
+execution trajectories within deployed Quansistor fields without altering deployment semantics
+or asserting correctness. The SMRK Verifier, in turn, provides a means of evaluating claims
+arising from probe execution through external replay, independent of trust, privilege, or access
+to live execution state.
+Together with the SMRK Deployment Layer and the SMRK Network, the Probe and Verifier
+complete an end-to-end framework in which computational claims are anchored in deterministic
+instantiation, globally visible records, and falsifiable replay. No component is required to be
+trusted, and no layer exercises control over the others. Correctness is demonstrated, not declared.
+The absence of authority is a defining constraint of the SMRK framework. It prevents the
+
+534
+
+
+
+elevation of observation to proof, agreement to truth, or repetition to guarantee. By enforcing
+strict boundaries on what may be claimed and verified, SMRK preserves epistemic clarity and
+guards against category errors that commonly arise in large-scale computational systems.
+In closing, the SMRK Probe and Verifier demonstrate that verifiable computation does not
+require centralized validation, consensus, or governance. It requires only that semantics be
+fixed, artifacts be immutable, and execution be replayable. Under these conditions, computation
+becomes a falsifiable scientific act rather than an assertion of authority.
+
+535
